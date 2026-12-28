@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureVault case study | Qawiyy Adebayo Rabiu</title>
+<meta name="description" content="Case study: an automated gate on AWS that keeps personal health data away from analysts. It caught all 14 planted records in testing.">
+<link rel="canonical" href="https://korweey.github.io/securevault/"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:url" content="https://korweey.github.io/securevault/">
+<meta property="og:title" content="SecureVault: guarding health data on AWS"><meta property="og:description" content="Case study: an automated gate on AWS that keeps personal health data away from analysts. It caught all 14 planted records in testing.">
+<meta property="og:image" content="https://korweey.github.io/assets/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+h1{font-size:clamp(42px,6vw,68px);max-width:16ch}.lead{font-size:clamp(19px,2vw,23px);line-height:1.4;margin-top:16px}.by{color:#cfe5e9;margin-top:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px 36px;margin-top:40px;border-top:1px solid #4d8391;padding-top:24px}.nums b{font:700 60px/1 "Barlow Condensed","Arial Narrow",sans-serif;display:block}.nums span{color:#cfe5e9}
+h2+p,h2+ol,h2+dl{margin-top:18px}ol.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:24px 28px}ol.steps li{border-top:4px solid var(--hot);padding-top:12px}ol.steps b{display:block;font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:6px}
+figure{margin:36px 0 0}figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;border:1px solid var(--line)}.wide{min-width:860px}figcaption{color:var(--soft);font-size:16px;margin-top:10px;max-width:68ch}figcaption b{color:var(--ink)}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 40px;padding:18px 0;border-top:1px solid var(--line)}dt{font:700 25px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}dd{margin:0;max-width:66ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px 64px}.two ul{margin:18px 0 0;padding-left:20px}.two li{margin-bottom:10px}
+@media(max-width:680px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav aria-label="Site"><a href="../">Qawiyy Adebayo Rabiu</a><a href="../#projects">All projects</a><a href="#proof">Test evidence</a><a href="#contact">Contact</a></nav>
+<header class="band petrol"><h1>SecureVault: guarding health data on AWS</h1>
+<p class="lead">An automated gate that stops personal health information before analysts can see it.</p>
+<p class="by">Humber Polytechnic, October 2026. I was the cloud security engineer; Saheedat Abbas was the security test and compliance analyst. All data is synthetic.</p>
+<div class="nums"><div><b>14 of 14</b><span>planted personal-data records caught, no false alarms</span></div><div><b>7 of 7</b><span>access tests passed</span></div><div><b>615</b><span>patient encounters checked, with every row accounted for</span></div><div><b>3</b><span>audit questions answered from the logs</span></div></div></header>
+<main>
+<section class="band"><h2>The problem</h2><p>Three fictional clinics send patient encounter files to one shared analytics platform. Some files contain health-card numbers, emails and addresses typed into a free-text notes field. Those details must never reach the analysts, each clinic must see only its own patients, and every access must leave a trail.</p>
+<h2 style="margin-top:56px">How it works</h2><ol class="steps">
+<li><b>Receive</b>Files land in a raw storage area, encrypted with a key we control.</li>
+<li><b>Scan</b>A function checks each file for personal details.</li>
+<li><b>Decide</b>One bad row blocks the whole batch. It goes to quarantine and the security team gets an email.</li>
+<li><b>Release</b>Clean batches move to the area analysts can query.</li>
+<li><b>Record</b>Every access is logged and can be searched.</li></ol>
+<figure><div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram"><img class="wide" src="architecture.png" width="1945" height="890" alt="Clinic files enter a raw S3 bucket, pass a Step Functions gate with a Lambda scan, then go to a curated bucket for analysts or to quarantine with an alert. CloudTrail records every call."></div><figcaption>Built with S3, KMS, Lambda, Step Functions, SNS, Glue, Athena and CloudTrail. Scroll sideways on a small screen.</figcaption></figure></section>
+
+<section class="band mist"><h2>Decisions, and what they cost</h2><dl style="margin-top:26px">
+<div><dt>Block the whole batch</dt><dd>One bad row holds back about 200 good ones. That is less efficient than removing single rows, but far easier to audit.</dd></div>
+<div><dt>Pattern matching before machine learning</dt><dd>Fixed patterns are fast, free and give the same answer every time. They miss personal details that follow no pattern, so Amazon Macie is documented as a second layer.</dd></div>
+<div><dt>Alerts that cannot leak</dt><dd>The scanner reports what type of detail it found and where, never the value itself. The warning email is safe to read.</dd></div>
+<div><dt>Never change the original</dt><dd>A corrected file arrives as a new version. The first one stays as a record of what the clinic really sent.</dd></div></dl></section>
+
+<section class="band" id="proof"><h2>Test evidence</h2><p>I built the controls and Saheedat ran the tests. These pictures are cropped from the original screenshots.</p>
+<figure><img src="gate-blocked.png" alt="Step Functions graph: the scan finds personal data, the batch is quarantined, the security team is notified, and the run ends at GateBlocked." loading="lazy"><figcaption><b>A contaminated batch is stopped.</b> The run follows the left path: quarantine, notify, blocked. The release path on the right was never taken.</figcaption></figure>
+<figure><img src="column-denied.png" alt="A query for the notes field through the clinic analyst view fails with COLUMN_NOT_FOUND." loading="lazy"><figcaption><b>An analyst asks for the notes field and is refused.</b> The column does not exist in the view that analysts use.</figcaption></figure>
+<figure><img src="upload-denied.png" alt="An upload using the wrong encryption fails with Access denied." loading="lazy"><figcaption><b>An upload with the wrong encryption is rejected</b> by the storage policy.</figcaption></figure></section>
+
+<section class="band mist"><div class="two"><div><h2>What we learned</h2><ul>
+<li><b>A test can pass for the wrong reason.</b> Our first encryption test looked successful because the setting was never applied. Checking the stored file exposed it.</li>
+<li><b>Naming is not a control.</b> Early on, unscanned files were uploaded to the trusted area by mistake. Policy has to enforce the boundary.</li>
+<li><b>Check the platform&rsquo;s limits first.</b> We found out late that Lake Formation was blocked, and had to redesign analyst access.</li>
+<li><b>Turn logging on first.</b> It records nothing from before it was switched on.</li></ul></div>
+<div><h2>Limits, and what comes next</h2><ul>
+<li>Analyst access relies on database views. Someone with direct storage access could bypass them. Lake Formation would close that gap, and the design is written.</li>
+<li>The scanner finds only patterns it knows. Names in free text would get past it.</li>
+<li>There are no retention or deletion rules yet.</li>
+<li>Saheedat mapped the controls to Canada&rsquo;s PIPEDA privacy principles. It was a learning exercise, not a certification, and Ontario&rsquo;s PHIPA was out of scope.</li></ul></div></div>
+<p style="margin-top:34px">Code was drafted with AI assistance, then reviewed, run and tested by the two of us.</p>
+<p style="margin-top:12px"><a href="https://github.com/Korweey/marrowick-securevault">See the code, policies and full report on GitHub</a></p></section></main>
+<footer class="band petrol" id="contact"><h2 class="big">Get in touch</h2><p>I&rsquo;m looking for work in cloud security, governance, and technology adoption. I can walk you through any project here, including those in private repositories.</p>
+<ul><li><a href="mailto:rabiuqawiyy@gmail.com">rabiuqawiyy@gmail.com</a></li><li><a href="https://www.linkedin.com/in/qawiyyrabiu/">linkedin.com/in/qawiyyrabiu</a></li><li><a href="https://github.com/Korweey">github.com/Korweey</a></li></ul></footer>
+</body></html>
