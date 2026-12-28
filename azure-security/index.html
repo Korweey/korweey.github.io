@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure cloud security review | Qawiyy Adebayo Rabiu</title>
+<meta name="description" content="Case study: securing a deliberately weakened Azure environment, proving each fix, and saying plainly what was still not ready for production.">
+<link rel="canonical" href="https://korweey.github.io/azure-security/"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:url" content="https://korweey.github.io/azure-security/">
+<meta property="og:title" content="Azure cloud security review"><meta property="og:description" content="Case study: securing a deliberately weakened Azure environment, proving each fix, and saying plainly what was still not ready for production.">
+<meta property="og:image" content="https://korweey.github.io/assets/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/case.css"></head><body>
+<nav aria-label="Site"><a href="../">Qawiyy Adebayo Rabiu</a><a href="../#projects">All projects</a><a href="#proof">Evidence</a><a href="#contact">Contact</a></nav>
+<header class="band petrol"><h1>Azure cloud security review</h1><p class="lead">We took a deliberately weakened Azure environment, closed the most serious gaps and proved each fix.</p><p class="by">Humber Polytechnic, December 2026. I was the administrator; Abass Ajibola was the analyst. All files are dummies.</p><div class="nums"><div><b>11</b><span>Azure resources in scope</span></div><div><b>12</b><span>security recommendations raised by Defender, with no active alerts</span></div><div><b>3</b><span>findings ranked by real risk</span></div><div><b>5</b><span>changes traced in the logs: who, what and when</span></div></div></header>
+<main><section class="band"><h2>The problem</h2><p>The environment started with four weaknesses planted on purpose: remote access open to the whole internet, storage reachable from any network with a shared key, a missing classification label, and a key vault without audit logs or protection from permanent deletion. Our job was to find the risk in each, fix what we safely could, and prove it.</p><h2 style="margin-top:56px">How we worked</h2><ol class="steps"><li><b>Separate the roles</b>I made the changes. Abass could look but not touch, using three read-only roles.</li>
+<li><b>Find</b>He reviewed Defender and ranked the findings by real exposure, not only by label.</li>
+<li><b>Fix</b>I changed one setting at a time and recorded it before and after.</li>
+<li><b>Prove</b>Each fix was checked in the settings and in the activity log.</li>
+<li><b>Protect</b>Labels and a deletion lock guard against mistakes.</li>
+</ol></section><section class="band mist"><h2>What we changed</h2><dl style="margin-top:26px"><div><dt>Remote access</dt><dd>The SSH rule allowed any computer in the world to try to log in. I narrowed it to a single address.</dd></div>
+<div><dt>Storage network</dt><dd>Storage accepted traffic from every network. I limited it to one address and trusted Microsoft services.</dd></div>
+<div><dt>Shared storage key</dt><dd>Anyone holding the key could reach all the files, whoever they were. Abass ranked this first, and I switched key access off.</dd></div>
+<div><dt>Access to secrets</dt><dd>Secrets are managed by a named role on the vault itself. The test accounts had no role that could read them.</dd></div>
+<div><dt>Governance</dt><dd>I restored the missing label and locked the resource group against deletion.</dd></div>
+</dl></section><section class="band" id="proof"><h2>Evidence</h2><p>These pictures are cropped from the original screenshots. Names are blanked out, and my address is replaced with the words &ldquo;one address only&rdquo;.</p><figure><img src="ssh-before.png" alt="Inbound rules before: SSH on port 22 allowed from source Any." loading="lazy"><figcaption><b>Before: SSH is open to any source.</b> Azure marks the rule with its own warning triangle.</figcaption></figure>
+<figure><img src="ssh-after.png" alt="Inbound rules after: SSH allowed from one address only, everything else denied." loading="lazy"><figcaption><b>After: one address only.</b> Every other source falls through to the deny rule at the bottom.</figcaption></figure>
+<div class="two"><figure><img src="keys.png" alt="Storage settings showing anonymous access and account key access both disabled." loading="lazy"><figcaption><b>Shared key access is off</b>, and so is anonymous access.</figcaption></figure>
+<figure><img src="lock.png" alt="Azure message: failed to delete resource group because it has locks applied." loading="lazy"><figcaption><b>The lock works.</b> I tried to delete the whole environment on purpose, and Azure refused.</figcaption></figure>
+</div></section><section class="band mist"><div class="two"><div><h2>What we learned</h2><ul><li><b>Two controls can look like one.</b> Turning off anonymous access does not stop strangers reaching the login. Restricting the network does.</li>
+<li><b>Logs show what happened, not why.</b> They named the account behind each change, but could not show who was at the keyboard.</li>
+<li><b>Dashboards lag.</b> Defender still showed the storage finding as open after the fix, so we relied on the setting itself.</li>
+<li><b>Small roles limit damage.</b> A separate test account with only networking rights was enough to manage the SSH rule.</li>
+</ul></div><div><h2>Not ready for production</h2><p style="margin-top:18px">We said so in the report. Still to do:</p><ul><li>Send key vault audit logs to the workspace and test that they arrive.</li>
+<li>Review protection against permanent deletion. It cannot be undone once on, so we recommended it without applying it.</li>
+<li>Move from policies that only report problems to policies that block them.</li>
+<li>Replace direct remote access with a private connection.</li>
+<li>Test access to the files with named identities now that the shared key is off.</li>
+<li>No live login test was run, because the server was switched off to control cost.</li>
+</ul></div></div></section></main>
+<footer class="band petrol" id="contact"><h2 class="big">Get in touch</h2><p>I&rsquo;m always glad to talk about cloud security, governance and technology adoption. I can walk you through any project here, including those in private repositories.</p>
+<ul><li><a href="mailto:rabiuqawiyy@gmail.com">rabiuqawiyy@gmail.com</a></li><li><a href="https://www.linkedin.com/in/qawiyyrabiu/">linkedin.com/in/qawiyyrabiu</a></li><li><a href="https://github.com/Korweey">github.com/Korweey</a></li></ul></footer>
+</body></html>

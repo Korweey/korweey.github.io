@@ -66,11 +66,12 @@
 
 <article class="case"><div class="fig"><span class="big">Any to one</span><span>remote-access rule cut from the whole internet to a single address</span></div>
 <div><h3>Azure cloud security review</h3><p class="team">With Abass Ajibola. I was the administrator; he was the analyst.</p>
-<dl><dt>Problem</dt><dd>Deploy a small Azure environment, find its weaknesses, fix them and prove each fix.</dd>
+<dl><dt>Problem</dt><dd>Assess a deliberately weakened Azure environment, fix the most serious gaps and prove each fix.</dd>
 <dt>My part</dt><dd>I built the environment, set least-privilege roles, closed the open SSH rule, secured storage and Key Vault, and applied the governance controls. Abass led the Defender findings and the log investigation.</dd>
 <dt>Result</dt><dd>Shared-key access to storage was switched off after Defender flagged it. A deletion lock stopped a deliberate attempt to delete the resource group. Activity logs confirmed who changed what, and when.</dd>
 <dt>Limits</dt><dd>We judged the environment not ready for production: Key Vault logging and purge protection were still missing.</dd>
-<dt>Built with</dt><dd>Entra ID, role-based access, network security groups, Key Vault, Defender for Cloud, Azure Policy, KQL</dd></dl></div></article>
+<dt>Built with</dt><dd>Entra ID, role-based access, network security groups, Key Vault, Defender for Cloud, Azure Policy, KQL</dd></dl>
+<p style="margin-top:16px"><a href="azure-security/">Read the full Azure security case study</a></p></div></article>
 
 <article class="case"><div class="fig"><span class="big">48</span><span>Azure resources created in one unattended run, then all 48 removed</span></div>
 <div><h3>Azure infrastructure with Terraform and Ansible</h3><p class="team">Terraform base with Saheedat Abbas; Ansible stage with Abass Ajibola. I owned the deployment.</p>
@@ -78,7 +79,7 @@
 <dt>My part</dt><dd>I ran the deployment from a Terraform root module and eight child modules. In the second stage, Terraform hands each Linux server to Ansible, which sets up users, disks, login policy and a web server.</dd>
 <dt>Result</dt><dd>Three Linux servers behind a load balancer, one Windows server and a PostgreSQL database, with no manual steps and no Ansible failures.</dd>
 <dt>Built with</dt><dd>Terraform, Ansible, Azure, remote state, Linux, Windows Server</dd></dl>
-<p style="margin-top:16px"><a href="https://github.com/Korweey/azure-terraform-infrastructure">Terraform code on GitHub</a>, a public edition with remote access limited to one admin address range</p></div></article>
+<p style="margin-top:16px"><a href="azure-automation/">Read the full automation case study</a></p></div></article>
 
 <article class="case"><div class="fig"><span class="big">178</span><span>automated tests passing across three services</span></div>
 <div><h3>IT Help Desk on Kubernetes</h3><p class="team">With Lucia Ngoddy and Abass Ajibola. I owned the Notification service.</p>
@@ -159,12 +160,13 @@ table{border-collapse:collapse;width:100%;margin-top:26px}td{padding:16px 24px 1
 <li><b>Postgraduate Certificate, Human Resources Management</b><span>George Brown Polytechnic, 2024. GPA 3.87</span></li>
 <li><b>Diploma, Supply Chain and Logistics Management</b><span>Anderson College, 2022. Honours</span></li>
 <li><b>Bachelor&rsquo;s degree, Business Management</b><span>Olabisi Onabanjo University, Nigeria, 2010</span></li></ul></div>
-<div><h2>Certifications</h2><ul>
+<div><h2>Certifications and courses</h2><ul>
 <li><b>AWS Certified Solutions Architect &ndash; Associate</b><span>Amazon Web Services, August 2026</span></li>
 <li><b>Project Management Professional (PMP)</b><span>Project Management Institute, 2026</span></li>
 <li><b>Certified Change Management Professional (CCMP)</b><span>ACMP, exam preparation in progress</span></li>
 <li><b>CIFFA certified</b><span>Canadian International Freight Forwarders Association</span></li>
-<li><b>Data Analytics Certificate</b><span>BrainStation, 2022</span></li></ul></div></div></section></main>
+<li><b>Data Analytics Certificate</b><span>BrainStation, 2022</span></li>
+<li><b>AI Cybersecurity and Governance</b><span>Columbia+, self-paced course, 2026</span></li></ul></div></div></section></main>
 
 <footer class="band petrol" id="contact"><h2 class="big">Get in touch</h2><p>I&rsquo;m always glad to talk about cloud security, governance and technology adoption. I can walk you through any project here, including those in private repositories.</p>
 <ul><li><a href="mailto:rabiuqawiyy@gmail.com">rabiuqawiyy@gmail.com</a></li><li><a href="https://www.linkedin.com/in/qawiyyrabiu/">linkedin.com/in/qawiyyrabiu</a></li><li><a href="https://github.com/Korweey">github.com/Korweey</a></li></ul></footer>

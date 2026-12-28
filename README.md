@@ -3,7 +3,7 @@
 Source for https://korweey.github.io, the portfolio of Qawiyy Adebayo Rabiu.
 
 - `index.html`: the page
-- `securevault/`: SecureVault case study
+- `securevault/`, `azure-security/`, `azure-automation/`: case studies
 - `assets/`: shared styles, images and icon
 - `404.html`: shown when a page is not found
 

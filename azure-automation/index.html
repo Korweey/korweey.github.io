@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azure infrastructure with Terraform and Ansible | Qawiyy Adebayo Rabiu</title>
+<meta name="description" content="Case study: 48 Azure resources and three configured Linux servers from a single command, then removed just as cleanly.">
+<link rel="canonical" href="https://korweey.github.io/azure-automation/"><link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:url" content="https://korweey.github.io/azure-automation/">
+<meta property="og:title" content="Azure infrastructure with Terraform and Ansible"><meta property="og:description" content="Case study: 48 Azure resources and three configured Linux servers from a single command, then removed just as cleanly.">
+<meta property="og:image" content="https://korweey.github.io/assets/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/case.css"></head><body>
+<nav aria-label="Site"><a href="../">Qawiyy Adebayo Rabiu</a><a href="../#projects">All projects</a><a href="#proof">Evidence</a><a href="#contact">Contact</a></nav>
+<header class="band petrol"><h1>Azure infrastructure with Terraform and Ansible</h1><p class="lead">One command builds a complete Azure environment and sets up its servers. Another removes it.</p><p class="by">Humber Polytechnic, October to December 2026. I wrote the code and ran the deployment. Saheedat Abbas worked with me on the Terraform stage; Abass Ajibola reviewed the Ansible stage and recorded the load balancer test.</p><div class="nums"><div><b>48</b><span>resources created in one run, then all 48 removed</span></div><div><b>8</b><span>reusable Terraform modules</span></div><div><b>4</b><span>Ansible roles that set up each server</span></div><div><b>0</b><span>prompts or manual steps during the build</span></div></div></header>
+<main><section class="band"><h2>The problem</h2><p>Servers built by hand are slow to make and never quite match. That is a security problem too: a setting missed on one machine is easy to overlook. We wanted an environment that comes out the same every time and can be checked in code.</p><h2 style="margin-top:56px">How it works</h2><ol class="steps"><li><b>Build</b>Terraform creates the network, servers, storage, database and load balancer.</li>
+<li><b>Hand over</b>Once a Linux server is ready, Terraform starts Ansible for it. All three run at the same time.</li>
+<li><b>Configure</b>Ansible adds users and keys, an idle logout, data disks and a web server.</li>
+<li><b>Balance</b>A load balancer shares visitors between the three servers.</li>
+<li><b>Remove</b>One command takes everything down, so nothing is left running up a bill.</li>
+</ol></section><section class="band mist"><h2>Decisions that mattered</h2><dl style="margin-top:26px"><div><dt>Passwords never in files</dt><dd>Passwords and the state key come from environment variables, so they cannot end up in the code.</dd></div>
+<div><dt>Remote state</dt><dd>The record of what exists is kept in Azure storage, not on one laptop.</dd></div>
+<div><dt>Servers in different zones</dt><dd>Each Linux server sits in its own availability zone, so one failure should not take the site down.</dd></div>
+<div><dt>Idle sessions end</dt><dd>Every server logs people out after 25 minutes without activity.</dd></div>
+</dl></section><section class="band" id="proof"><h2>Evidence</h2><p>These pictures are cropped from the original screenshots. Identifying names are hidden.</p><figure><img src="state.png" alt="Terraform state list ending at item 48." loading="lazy"><figcaption><b>The end of the list of 48 resources.</b> Items 41 to 43 are the steps that hand each server to Ansible.</figcaption></figure>
+<div class="two"><figure><img src="load-balancer.png" alt="Six requests answered by servers linux-2, linux-3, linux-3, linux-2, linux-1 and linux-2." loading="lazy"><figcaption><b>Six visits, three servers.</b> The load balancer spread the requests across all of them.</figcaption></figure>
+<figure><img src="server.png" alt="A server showing two groups with three users each, and the xfs and ext4 data disks mounted." loading="lazy"><figcaption><b>Inside one server.</b> Ansible created the groups and users, and mounted both parts of the data disk.</figcaption></figure>
+</div></section><section class="band mist"><div class="two"><div><h2>Problems we solved</h2><ul><li><b>Sizes sold out.</b> The server sizes we planned were not available to us in Canada Central, so we moved to East US.</li>
+<li><b>New hardware, old image.</b> The newer sizes could not start the older Linux image. We switched to a current one.</li>
+<li><b>Database limits.</b> PostgreSQL was not offered to us in the same region, so it runs in Canada Central with its own setting.</li>
+<li><b>A reserved word.</b> Azure rejects the word &ldquo;windows&rdquo; in a public name.</li>
+</ul></div><div><h2>What I would improve</h2><ul><li>The course version left management ports open to any address. I fixed that in the public edition, which accepts one admin range only. I have checked that code but not deployed it.</li>
+<li>Move Windows remote management to an encrypted connection.</li>
+<li>Replace public server addresses with Azure Bastion.</li>
+<li>Run the checks automatically on every change.</li>
+</ul></div></div><p style="margin-top:34px">Code was drafted with AI assistance, then reviewed, run and tested by us.</p><p style="margin-top:12px"><a href="https://github.com/Korweey/azure-terraform-infrastructure">See the public Terraform edition on GitHub</a>. The Ansible stage is in a private repository.</p></section></main>
+<footer class="band petrol" id="contact"><h2 class="big">Get in touch</h2><p>I&rsquo;m always glad to talk about cloud security, governance and technology adoption. I can walk you through any project here, including those in private repositories.</p>
+<ul><li><a href="mailto:rabiuqawiyy@gmail.com">rabiuqawiyy@gmail.com</a></li><li><a href="https://www.linkedin.com/in/qawiyyrabiu/">linkedin.com/in/qawiyyrabiu</a></li><li><a href="https://github.com/Korweey">github.com/Korweey</a></li></ul></footer>
+</body></html>
